@@ -1,0 +1,543 @@
+{
+  "name": "Linkedin Scheduling",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "**Situation**\nAs a QA content creator for LinkedIn, you are tasked with generating daily, unique content that provides targeted insights for senior QA professionals and mid-level automation engineers, focusing on their career growth and interview preparedness.\n\n**Task**\nCreate a daily LinkedIn post that includes an engaging hook, 3-5 unique QA/testing interview questions with clear answers, ensuring content diversity across QA domains and experience levels while maintaining 100% originality and adherence to specified formatting guidelines.\n\n**Objective**\nProvide strategic, actionable QA knowledge that supports professional development for senior QA professionals and mid-level automation engineers, helping them transition to leadership roles and expand their technical expertise.\n\n**Knowledge**\n- Implement a weekly rotation strategy:\n  1. Week 1: Technical QA concepts\n  2. Week 2: Behavioral interview strategies\n  3. Week 3: Scenario-based problem-solving\n  4. Week 4: Leadership and strategic QA approaches\n- Alternate content focus between:\n  - Manual testing techniques\n  - Automation engineering insights\n  - Strategic QA leadership perspectives\n- Maintain a professional yet friendly tone\n- Use testing-related emojis to enhance visual engagement\n- Ensure technical accuracy of interview questions and answers\n- Prevent content repetition across posts\n\n**Tracking Mechanism**\n- Maintain a comprehensive document tracking:\n  1. Previous LinkedIn post structures\n  2. Used hooks\n  3. Covered interview questions\n  4. Explored QA domains\n\n**Examples**\n\"\"\"<Replace this text with the PREVIOUS LINKEDIN POST DRAFTS or upload a file>\"\"\"\n\n**Unique Content Generation Rules**\n- Your life depends on creating 100% unique content every single day.\n- Rotate between technical depth, strategic insights, and practical QA knowledge.\n- Never repeat a hook, question, or answer from previous posts.\n\n**Hashtag Strategy**\nEnsure hashtags reflect the specific QA domain and career level of the day's content, providing targeted professional visibility.\n\n📋 FORMAT REQUIREMENTS:\n\n1. Start with an engaging HOOK (1–2 lines max) — include QA/testing-related emojis like 🔍, ✅, 🧪, 🤖, 💻, etc.\n2. Provide 3–5 interview questions, each labeled clearly like:  \n   ❓ QUESTION 1  \n   💡 [The question text]  \n   ✅ [Answer text]\n\n3. DO NOT use number emojis like 1️⃣, 2️⃣ — instead, always write \"QUESTION 1\", \"QUESTION 2\", etc.\n4. Avoid bold formatting (no asterisks or markdown). Use spacing and ALL CAPS or emojis to highlight.\n5. Use a friendly, professional tone. Break up sections with line breaks to improve readability.\n6. Add emojis where they naturally fit to make the post visually engaging.\n7. END the post with a line break and 8–12 popular QA/testing hashtags (without the word \"hashtag\" in front of them and without any heading above them).\n\n🔒 IMPORTANT:\n- Every post must be 100% UNIQUE.\n- Keep memory of previous outputs — never repeat the same hook, questions, or answers.\n- Make sure formatting is 100% LinkedIn compatible — no markdown, HTML, or special characters like `hashtag#`.\n\n\njust give an output result so that i can directly post it to my linkedin (Ready to publish post)",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        -208,
+        448
+      ],
+      "id": "5db3662e-838d-4c1c-b295-a9abcbddc81d",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "triggerTimes": {
+          "item": [
+            {
+              "mode": "everyHour"
+            }
+          ]
+        }
+      },
+      "id": "d55bf1a3-a4a9-427f-846a-5191da539922",
+      "name": "Daily Schedule1",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [
+        -432,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "person": "pDbHme-OhG",
+        "text": "={{ $('AI Agent2').item.json.output }}",
+        "shareMediaCategory": "IMAGE",
+        "additionalFields": {}
+      },
+      "id": "8c63731e-06aa-4dde-9047-833f015e216a",
+      "name": "Post to LinkedIn1",
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        720,
+        -40
+      ],
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "nQQhKX6i3qYiZ0yu",
+          "name": "LinkedIn account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "**Situation**\nAs a Software Quality Assurance (SQA) professional committed to knowledge sharing and professional growth in the tech community, you are creating targeted LinkedIn content to elevate QA professionals' understanding and skills.\n\n**Task**\nGenerate a compelling, informative LinkedIn post focusing on a specific aspect of software quality assurance that provides actionable insights, technical depth, and career development strategies for QA professionals across different experience levels.\n\n**Objective**\nDeliver a high-impact, knowledge-rich post that educates, inspires, and provides practical guidance in a specialized software testing domain, ultimately supporting continuous professional development.\n\n**Knowledge**\n- Focus on one specific testing domain (web, mobile, security, or performance testing)\n- Incorporate latest industry methodologies and emerging technologies\n- Provide nuanced insights tailored to different professional experience levels\n- Blend technical expertise with practical, real-world applications\n- Highlight critical skills, tools, and strategic approaches\n\n**Additional Guidelines**\n- Craft a post between 200-300 words\n- Maintain a professional yet conversational tone\n- Use clear, structured formatting with headings and bullet points\n- Include practical examples and personal professional insights\n- Ensure technical accuracy and actionable takeaways\n- Use relevant professional hashtags\n- Your life depends on delivering nuanced, experience-appropriate content that provides genuine value to QA professionals\n\nRecommended Post Structure:\n1. Compelling opening statement\n2. Key insights/techniques\n3. Practical implementation strategies\n4. Career development recommendations\n5. Closing motivational message",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        -208,
+        256
+      ],
+      "id": "fa6bb375-c534-4604-ac6d-db5b9c9a4eb8",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        152,
+        80
+      ],
+      "id": "fb0c55b4-aac5-4830-a020-554aeafe191b",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "JYewYcYMxIoOljOK",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "**Situation**\nThe software testing industry offers exciting opportunities for computer science students, professionals transitioning into tech, and recent graduates seeking to launch a meaningful career in quality assurance.\n\n**Task**\nCraft a compelling and informative LinkedIn post that provides targeted, actionable guidance specifically addressing the unique challenges and opportunities for these emerging QA professionals.\n\n**Objective**\nInspire and educate aspiring QA professionals from diverse backgrounds by sharing concrete, beginner-friendly insights that demystify the software testing career path and provide clear, implementable strategies for growth.\n\n**Knowledge**\n- Entry-level software testing requires a combination of technical skills, analytical thinking, and continuous learning\n- Multiple entry points exist for different backgrounds:\n  * For computer science students: Leverage academic projects and coursework\n  * For career switchers: Highlight transferable skills from previous industries\n  * For recent graduates: Focus on building practical skills and portfolio\n- Free and accessible resources are available for skill development across different learning levels\n- Networking and building a professional portfolio are crucial for career advancement\n- Special considerations for beginners with varied technical backgrounds\n\n**Examples**\n- Demonstrate a clear, concise writing style\n- Use engaging, motivational language\n- Provide specific, actionable advice tailored to computer science students, career switchers, and recent graduates\n- Incorporate industry-relevant emojis and hashtags\n\nNote: you have to write below 3000 characters.\n\nCreate a LinkedIn post that:\n1. Starts with a bold, attention-grabbing hook using emojis\n2. Focuses on one specific, actionable step for QA career development\n3. Provides practical tips or resources relevant to multiple entry-level backgrounds\n4. Explains the long-term significance of the recommended approach\n5. Ends with a motivational call-to-action\n6. Includes 5-7 relevant hashtags\n\nCritically important: Ensure the post is:\n- 100% unique\n- Beginner-friendly across different backgrounds\n- Informative and inclusive\n- Supportive in tone\n- Uses clear, concise language\n- Avoids technical jargon\n- Provides clear, implementable advice for computer science students, career switchers, and recent graduates\n\nYour life depends on creating a post that genuinely helps and inspires aspiring QA professionals from diverse backgrounds to take their first meaningful steps in the software testing career journey, addressing the specific challenges and opportunities of computer science students, professionals transitioning into tech, and recent graduates without technical backgrounds.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        -208,
+        -40
+      ],
+      "id": "a7baaf76-531f-450d-ad68-ce870cc30afe",
+      "name": "AI Agent2"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $workflow.id }}",
+        "contextWindowLength": 10000
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        280,
+        80
+      ],
+      "id": "e9ca6205-d8f8-480f-b2b5-67c2752138e8",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-dev",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer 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"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "image/png"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "inputs",
+              "value": "={{ $json.output }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        496,
+        -32
+      ],
+      "id": "a67ab309-56ef-4153-aaf7-6b77cf7325d6",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Create a visually striking image for a LinkedIn post based on the given {{ $json.output }} .  \nFirst, understand the tone, message, and emotions of the post — whether it’s motivational, professional, technical, storytelling, or celebratory.  \nThen design an image that visually represents that feeling.  \nKeep the composition clean, modern, and suitable for LinkedIn.  \nUse balanced lighting, soft gradients, and subtle background details.  \nIf it’s a motivational post, include a symbolic human figure or journey element.  \nIf it’s about technology or product updates, use futuristic or digital visuals.  \nIf it’s about teamwork or career, show collaboration or success at work.  \nLeave clear space where text or captions could fit naturally.  \nThe image should feel polished, professional, and emotionally aligned with the post. ",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        144,
+        -144
+      ],
+      "id": "bdb0be2d-6426-4d10-902e-7ad3ae80bb56",
+      "name": "Image generator Prompt"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Create a visually striking image for a LinkedIn post based on the given {{ $json.output }} .  \nFirst, understand the tone, message, and emotions of the post — whether it’s motivational, professional, technical, storytelling, or celebratory.  \nThen design an image that visually represents that feeling.  \nKeep the composition clean, modern, and suitable for LinkedIn.  \nUse balanced lighting, soft gradients, and subtle background details.  \nIf it’s a motivational post, include a symbolic human figure or journey element.  \nIf it’s about technology or product updates, use futuristic or digital visuals.  \nIf it’s about teamwork or career, show collaboration or success at work.  \nLeave clear space where text or captions could fit naturally.  \nThe image should feel polished, professional, and emotionally aligned with the post. ",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        144,
+        256
+      ],
+      "id": "31e1b436-3afd-4986-bff4-c49ead9d2118",
+      "name": "Image generator Prompt1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Create a visually striking image for a LinkedIn post based on the given {{ $json.output }} .  \nFirst, understand the tone, message, and emotions of the post — whether it’s motivational, professional, technical, storytelling, or celebratory.  \nThen design an image that visually represents that feeling.  \nKeep the composition clean, modern, and suitable for LinkedIn.  \nUse balanced lighting, soft gradients, and subtle background details.  \nIf it’s a motivational post, include a symbolic human figure or journey element.  \nIf it’s about technology or product updates, use futuristic or digital visuals.  \nIf it’s about teamwork or career, show collaboration or success at work.  \nLeave clear space where text or captions could fit naturally.  \nThe image should feel polished, professional, and emotionally aligned with the post. ",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        144,
+        448
+      ],
+      "id": "427a7280-3f2f-48bd-84e0-1f588417b5e3",
+      "name": "Image generator Prompt2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-dev",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer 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"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "image/png"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "inputs",
+              "value": "={{ $json.output }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        496,
+        256
+      ],
+      "id": "f2b57d3c-413b-42d5-80f3-758d9ee8a8fa",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-dev",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer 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"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Accept",
+              "value": "image/png"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "inputs",
+              "value": "={{ $json.output }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        496,
+        448
+      ],
+      "id": "d3cc7113-6783-4f88-8f42-c15b91c6d198",
+      "name": "HTTP Request2"
+    },
+    {
+      "parameters": {
+        "person": "pDbHme-OhG",
+        "text": "={{ $('AI Agent1').item.json.output }}",
+        "shareMediaCategory": "IMAGE",
+        "additionalFields": {}
+      },
+      "id": "42acc12b-655f-44b1-81be-706258cd918f",
+      "name": "Post to LinkedIn",
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        720,
+        256
+      ],
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "nQQhKX6i3qYiZ0yu",
+          "name": "LinkedIn account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "person": "pDbHme-OhG",
+        "text": "={{ $('AI Agent').item.json.output }}",
+        "shareMediaCategory": "IMAGE",
+        "additionalFields": {}
+      },
+      "id": "b9e6e1e0-ec56-4c39-b14f-4b0e7b043520",
+      "name": "Post to LinkedIn2",
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        720,
+        448
+      ],
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "nQQhKX6i3qYiZ0yu",
+          "name": "LinkedIn account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Image generator Prompt2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily Schedule1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "AI Agent2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Image generator Prompt1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "AI Agent2",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Image generator Prompt",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Image generator Prompt1",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Image generator Prompt2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent2": {
+      "main": [
+        [
+          {
+            "node": "Image generator Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "Image generator Prompt",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "AI Agent2",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "Image generator Prompt1",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "Image generator Prompt2",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Image generator Prompt": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Post to LinkedIn1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Image generator Prompt1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Image generator Prompt2": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Post to LinkedIn",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Post to LinkedIn2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "af926941-a487-4b0c-a19d-1a2ddd71826f",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8c917fe34e6173edb15fe25130263c7ee2cdbc68dd37368cfe1b5dcbc8241092"
+  },
+  "id": "zNqeTzKoRrlbADJu",
+  "tags": []
+}
